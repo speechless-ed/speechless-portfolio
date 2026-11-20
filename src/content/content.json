@@ -34,37 +34,53 @@
     {
       "id": "project-school-drop",
       "name": "School Drop",
-      "status": "In Progress",
+      "status": "Live",
       "description": "A school-focused social platform built around school-specific access codes and anonymous student posts.",
       "features": [
         "School selection and validation",
         "Anonymous student posting",
         "Reactions",
-        "Comments (in development)"
+        "Anonymous personal inbox"
       ],
-      "tech": ["React", "Vite", "Supabase"],
+      "tech": ["React", "Vite", "Supabase", "PostgreSQL","Vercel"],
       "repoUrl": "",
-      "demoUrl": ""
+      "demoUrl": "https://schooldropv1.vercel.app/"
     },
     {
       "id": "project-shelf-life",
       "name": "Shelf Life",
-      "status": "Concept",
-      "description": "An application concept that helps people keep track of product expiry dates and get reminded before things expire.",
+      "status": "In Progress",
+      "description": "A web app that helps people keep track of product expiry dates and get reminded before things expire.",
       "features": [
         "Product information entry",
-        "Expiry-date extraction from product images (intended workflow)",
+        "Expiry-date extraction from product images",
         "Review and correct extracted details",
-        "Expiry reminders (planned)"
+        "Expiry reminders"
       ],
-      "tech": ["React", "Supabase"],
+      "tech": ["React", "Supabase","Gemini AI","Tailwind CSS"],
       "repoUrl": "",
-      "demoUrl": ""
+      "demoUrl": "https://shelf-life.support-shelflife.workers.dev/"
+    },
+        {
+      "id": "project-statics-3d",
+      "name": "Statics 3D",
+      "status": "In Progress",
+      "progress": null,
+      "description": "An interactive 3D educational platform designed for learning university-level statics with interactive 3D force models.",
+      "features": [
+         "Interactive 3D force visualization",
+        "Rotatable 3D view of a force components",
+        "Force magnitude and direction sliders, with live readouts",
+          "Worked examples"
+      ],
+      "tech": ["Vite","React","Three.js","Vercel"],
+      "repoUrl": "https://github.com/speechless-ed/statics-3d",
+      "demoUrl": "https://statics-3d.vercel.app/"
     },
     {
       "id": "project-data-hub",
       "name": "Speechless Data Hub",
-      "status": "In Progress",
+      "status": "Live",
       "description": "A data-reselling business with an online customer entry point. It's my hands-on way of learning digital entrepreneurship, customer experience, and online sales.",
       "features": [
         "Digital entrepreneurship",
@@ -72,10 +88,12 @@
         "Product presentation",
         "Online sales experimentation"
       ],
-      "tech": [],
+      "tech": ["Web Technologies", "Vercel"],
       "repoUrl": "",
-      "demoUrl": ""
+      "demoUrl": "https://speechlessdatahub.vercel.app/"
     },
+    
+    
     {
       "id": "project-experiments",
       "name": "Experiments and Future Builds",
@@ -125,9 +143,9 @@
   ],
   "contact": {
     "intro": "I'm open to internships, collaborations, and conversations about building useful products. If that sounds like your kind of project, I'd like to hear from you.",
-    "email": "",
-    "linkedin": "",
-    "github": ""
+    "email": "bosuakpe.michael@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/michael-bosuakpe-117808369/",
+    "github": "https://github.com/speechless-ed"
   },
   "footer": {
     "closing": "Still learning, still building. Thanks for stopping by."

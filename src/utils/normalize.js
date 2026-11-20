@@ -1,7 +1,7 @@
 // Shapes any content object (the bundled file, a saved draft, or an imported file)
 // into the structure the site expects, so a bad value can never crash the page.
 
-export const PROJECT_STATUSES = ['In Progress', 'Exploring', 'Planned', 'Concept', 'Live'];
+export const PROJECT_STATUSES = ['In Progress', 'Completed', 'Exploring', 'Planned', 'Concept', 'Live'];
 
 const str = (v, fallback = '') => (typeof v === 'string' ? v : fallback);
 const strList = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);

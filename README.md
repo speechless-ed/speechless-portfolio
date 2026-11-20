@@ -10,8 +10,8 @@ The site is built in stages. Each stage is deployed and checked before the next 
 
 | Stage | What it adds | Status |
 | --- | --- | --- |
-| 1 | Foundation: navigation, hero, footer, GitHub Pages deployment | **Current** |
-| 2 | About and Projects sections | Planned |
+| 1 | Foundation: navigation, hero, footer, GitHub Pages deployment | Done |
+| 2 | About and Projects sections | **Current** |
 | 3 | Skills, Journey, and Contact sections | Planned |
 | 4 | Content editor at `/#/admin` (edit all details in the browser, then export) | Planned |
 
@@ -32,7 +32,26 @@ On Windows PowerShell, if `npm` is blocked by the execution policy, use `npm.cmd
 
 ## Editing your information
 
-All text lives in **`src/content/content.json`**: name, hero text, about, projects, skills, journey, contact links, footer. Blank values are hidden on the site rather than shown as fake details. Stage 1 displays the `site`, `hero`, and `footer` parts; the rest is filled in and ready for the later stages.
+All text lives in **`src/content/content.json`**: name, hero text, about, projects, skills, journey, contact links, footer. Blank values are hidden on the site rather than shown as fake details. Stage 2 displays the `site`, `hero`, `about`, `projects`, and `footer` parts; skills, journey, and contact are filled in and ready for Stage 3.
+
+### Adding or updating a project
+
+Add or change an object in `projects` in `content.json`:
+
+```json
+{
+  "id": "project-my-idea",
+  "name": "My Idea",
+  "status": "Planned",
+  "description": "One or two honest sentences.",
+  "features": ["Something it does"],
+  "tech": ["React"],
+  "repoUrl": "",
+  "demoUrl": ""
+}
+```
+
+Allowed statuses: `In Progress`, `Completed`, `Exploring`, `Planned`, `Concept`, `Live`. Leave `repoUrl` or `demoUrl` empty and its button is hidden. Only use `Live` once a working demo exists.
 
 To change something, edit that file (GitHub lets you do this in the browser: open the file and click the pencil icon), commit, and the site redeploys.
 
@@ -55,7 +74,7 @@ Every later push to `main` redeploys automatically. No environment variables or 
 public/              logo, favicon, share image
 src/
   content/           content.json, content store, React context, section list
-  components/        Navbar, Hero, ConnectedGraphic, Footer
+  components/        Navbar, Hero, ConnectedGraphic, About, Projects, ProjectCard, Footer
   styles/            tokens.css (design tokens), base.css, site.css
   utils/             link safety, content normalising, asset paths
 ```
