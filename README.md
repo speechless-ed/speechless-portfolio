@@ -78,7 +78,7 @@ The site was built and released in stages, so each milestone could be deployed a
 | 1 | Foundation: navigation, hero, footer, GitHub Pages deployment | Complete |
 | 2 | About and Projects sections, project status system | Complete |
 | 3 | Skills, Journey, and Contact sections | Complete |
-| 4 | Content editor at `/#/admin` | In progress |
+| 4 | Content editor at `/#/admin` | Complete |
 
 Update this table as new stages ship.
 

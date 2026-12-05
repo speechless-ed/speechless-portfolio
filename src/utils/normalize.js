@@ -7,6 +7,9 @@ const str = (v, fallback = '') => (typeof v === 'string' ? v : fallback);
 const strList = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
 const list = (v, fn) => (Array.isArray(v) ? v.map(fn) : []);
+// A whole number from 0 to 100, or null when no progress is given (the bar is then hidden).
+export const percent = (v) =>
+  typeof v === 'number' && Number.isFinite(v) ? Math.min(100, Math.max(0, Math.round(v))) : null;
 
 let counter = 0;
 export function makeId(prefix = 'item') {
@@ -53,6 +56,7 @@ export function normalizeContent(raw) {
         name: str(o.name),
         status: PROJECT_STATUSES.includes(o.status) ? o.status : 'Planned',
         description: str(o.description),
+        progress: percent(o.progress),
         features: strList(o.features),
         tech: strList(o.tech),
         repoUrl: str(o.repoUrl),

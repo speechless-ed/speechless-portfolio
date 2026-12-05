@@ -454,6 +454,51 @@
   background: var(--accent);
 }
 
+/* Progress bar */
+.progress {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.progress__label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.progress__label span:last-child {
+  color: var(--accent);
+}
+
+.progress__track {
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+}
+
+.progress__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: left;
+  animation: progress-grow 900ms ease-out both;
+}
+
+@keyframes progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .project__links {
   display: flex;
   flex-wrap: wrap;

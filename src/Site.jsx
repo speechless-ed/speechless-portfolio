@@ -6,6 +6,7 @@ import Skills from './components/Skills';
 import Journey from './components/Journey';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import DraftBanner from './components/DraftBanner';
 
 export default function Site() {
   return (
@@ -13,6 +14,7 @@ export default function Site() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <DraftBanner />
       <Navbar />
       <main id="main">
         <Hero />

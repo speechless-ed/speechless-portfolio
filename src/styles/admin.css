@@ -1,0 +1,348 @@
+/* ---------- Editor (/#/admin) ---------- */
+.admin {
+  min-height: 100vh;
+}
+
+.admin__bar {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 820px) {
+  .admin__bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+}
+
+.admin__bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  padding-block: var(--space-3);
+}
+
+.admin__title {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.admin__title h1 {
+  font-size: var(--fs-xl);
+}
+
+.admin__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.admin__back:hover {
+  color: var(--accent);
+}
+
+.admin__actions,
+.admin__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.admin__main {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-5) var(--space-8);
+}
+
+.status {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  background: var(--surface);
+}
+
+.status--draft,
+.status--ok {
+  border-color: var(--accent-line);
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+.status--error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.admin__tabs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.admin__tabs button {
+  position: relative;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  transition: border-color var(--t-fast), color var(--t-fast), background-color var(--t-fast);
+}
+
+.admin__tabs button:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.admin__tabs button[aria-current='page'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.admin__dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: var(--space-2);
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+.panel {
+  max-width: 46rem;
+}
+
+.panel__stack {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.panel__note {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.group h3 {
+  font-size: var(--fs-lg);
+}
+
+.group h4 {
+  margin-top: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+/* Form controls */
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field label,
+.list-editor legend {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea,
+.list-editor input,
+.list-editor textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  transition: border-color var(--t-fast);
+}
+
+.field textarea,
+.list-editor textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover,
+.list-editor input:hover,
+.list-editor textarea:hover {
+  border-color: #555;
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.field__hint {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+
+.field__error {
+  font-size: var(--fs-xs);
+  color: var(--danger);
+}
+
+.list-editor {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  justify-items: start;
+}
+
+.list-editor ul {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.list-editor__row {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+
+.list-editor__actions {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+
+.icon-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.icon-btn--danger:hover:not(:disabled) {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Item cards (projects, categories, steps) */
+.item-list {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.item-card {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.item-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.item-card__header h3 {
+  font-size: var(--fs-base);
+  overflow-wrap: anywhere;
+}
+
+.item-card__body {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+/* Publish tab */
+.steps {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.2rem;
+  list-style: decimal;
+  color: var(--text-muted);
+}
+
+.steps li::marker {
+  color: var(--accent);
+}
+
+.steps code {
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.checklist {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.checklist li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+
+.checklist--issues li {
+  color: var(--danger);
+}
+
+.checklist--issues li::before {
+  background: var(--danger);
+}

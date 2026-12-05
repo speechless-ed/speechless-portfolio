@@ -1,11 +1,13 @@
 import { ArrowUpRight } from 'lucide-react';
 import { GitHubIcon } from './Icons';
 import { safeHttpUrl } from '../utils/url';
+import { percent } from '../utils/normalize';
 
 const HIGHLIGHTED_STATUSES = ['In Progress', 'Completed', 'Live'];
 
 export default function ProjectCard({ project }) {
   const { name, status, description, features, tech, repoUrl, demoUrl } = project;
+  const progress = percent(project.progress);
   const repo = safeHttpUrl(repoUrl);
   const demo = safeHttpUrl(demoUrl);
   const statusClass = HIGHLIGHTED_STATUSES.includes(status) ? 'badge badge--active' : 'badge';
@@ -33,6 +35,26 @@ export default function ProjectCard({ project }) {
             <li key={i}>{t}</li>
           ))}
         </ul>
+      ) : null}
+
+      {progress !== null ? (
+        <div className="progress">
+          <div className="progress__label">
+            <span>Progress</span>
+            <span>{progress}%</span>
+          </div>
+          <div
+            className="progress__track"
+            role="progressbar"
+            aria-label={`${name} progress`}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progress}
+            aria-valuetext={`${progress}% complete`}
+          >
+            <div className="progress__fill" style={{ width: `${progress}%` }} />
+          </div>
+        </div>
       ) : null}
 
       <footer className="project__links">
